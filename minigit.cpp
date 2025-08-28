@@ -10,20 +10,20 @@
 #include <iomanip>
 #include <algorithm>
 #include <openssl/sha.h>
+#include <functional>
 
 
 namespace fs = std::filesystem;
 
 
 class MiniGit {
-Private:
+private:
 	// structure of repository directory
-    std::string repo_dir = ".minigit";	// Root directory for MiniGit data
-    std::string objects_dir = repo_dir + "/objects";   // stores blobs, commits and trees
-    std::string refs_dir = repo_dir + "/refs";	stores tag references and branch 
-    std::string head_file = repo_dir + "/HEAD";	staging area index
-    std::string index_file = repo_dir + "/index";
-
+    const std::string repo_dir = ".minigit";	// Root directory for MiniGit data
+    const std::string objects_dir = repo_dir + "/objects";   // stores blobs, commits and trees
+    const std::string refs_dir = repo_dir + "/refs";	// stores tag references and branch
+    const std::string head_file = repo_dir + "/HEAD";	// staging area index
+    const std::string index_file = repo_dir + "/index";
 
     struct TreeEntry {
         std::string name;
@@ -50,7 +50,7 @@ Private:
         }
         return ss.str();
     }
-	To return timestamp of current time and in format of "YYYY-MM-DD HH:MM:SS"
+	// To return timestamp of current time and in format of "YYYY-MM-DD HH:MM:SS"
 
 
     std::string get_time() {
@@ -160,7 +160,7 @@ public:
                     build_tree_hierarchy(file_path, hash);
                 }
             }
-        } else { adding single file
+        } else { // adding single file
             std::string content = read_file(path);
             std::string hash = compute_sha1(content);
             write_file(objects_dir + "/" + hash, content);
@@ -345,7 +345,7 @@ void log() {
         load(c2, files2);
         load(lca, files_lca);
         bool conflict = false;
-	Compare files and head to apply changes
+	// Compare files and head to apply changes
         for (auto& [path, hash2] : files2) {
             auto it1 = files1.find(path);
             auto it_lca = files_lca.find(path);
